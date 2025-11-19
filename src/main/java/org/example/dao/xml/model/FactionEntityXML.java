@@ -1,6 +1,9 @@
 package org.example.dao.xml.model;
 
 import jakarta.xml.bind.annotation.*;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import org.example.dao.xml.XMLJAXBParsing.LocalDateAdapter;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,7 @@ public class FactionEntityXML {
     private int numberControlledSystems;
 
     @XmlElement(name = "dateLastPurchase")
+    @XmlJavaTypeAdapter(value = LocalDateAdapter.class)
     private LocalDate dateLastPurchase;
 
     @XmlElementWrapper(name = "weapons")

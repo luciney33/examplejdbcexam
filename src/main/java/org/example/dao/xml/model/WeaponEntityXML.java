@@ -11,7 +11,7 @@ public class WeaponEntityXML {
     @XmlElement(name = "name")
     private String wName;
 
-    @XmlElement(name = "wPrice")
+    @XmlElement(name = "price") // Corregido a "price"
     private Double wPrice;
 
     public WeaponEntityXML(){}

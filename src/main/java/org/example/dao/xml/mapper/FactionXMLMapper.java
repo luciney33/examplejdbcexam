@@ -2,12 +2,14 @@ package org.example.dao.xml.mapper;
 
 import org.example.dao.model.FactionEntity;
 import org.example.dao.model.WeaponEntity;
+import org.example.dao.model.WeaponFactionsEntity;
 import org.example.dao.xml.model.FactionEntityXML;
-import org.example.dao.xml.model.FactionsEntityXML;
 import org.example.dao.xml.model.WeaponEntityXML;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 // unmarshal xml to entity
@@ -26,22 +28,38 @@ public class FactionXMLMapper {
     }
 
 
-
-    public List<WeaponEntity> toWeaponsEntity (List<WeaponEntityXML> weaponEntityXmlList) {
-        if (weaponEntityXmlList == null) {
-            return new ArrayList<>();
-        }
-        return weaponEntityXmlList.stream()
-                .map(m -> {
-                    WeaponEntity weaponEntity = new WeaponEntity();
-                    weaponEntity.setWName(m.getwName());
-                    weaponEntity.setWPrice(m.getwPrice());
-                    return weaponEntity;
-                })
+    // Convierte la lista de <weapon> del XML a la entidad de BD WeaponEntity usando lambdas
+    public List<WeaponEntity> toWeaponsEntity(FactionEntityXML factionEntityXML) {
+        if (factionEntityXML == null || factionEntityXML.getWeapons() == null) return List.of();
+        return factionEntityXML.getWeapons().stream()
+                .filter(Objects::nonNull)
+                .map((WeaponEntityXML w) -> new WeaponEntity(0, w.getwName(), w.getwPrice()))
                 .collect(Collectors.toList());
     }
 
-    public List<FactionEntity> toFactionssEntity (List<FactionEntityXML> factionEntityXmlList) {
+
+    // Crea las entidades para la tabla de unión; si se proporcionan weaponEntities con ids, las usa,
+    // si no, deja idWeapon = 0 para que la capa DAO lo resuelva.
+    public List<WeaponFactionsEntity> toWeaponsFactionsEntity(FactionEntityXML factionEntityXML, List<WeaponEntity> weaponEntities) {
+        if (factionEntityXML == null || factionEntityXML.getWeapons() == null) return List.of();
+
+        Map<String, Integer> nameToId = (weaponEntities == null)
+                ? Map.of()
+                : weaponEntities.stream()
+                .filter(Objects::nonNull)
+                .filter(we -> we.getWName() != null)
+                .collect(Collectors.toMap(WeaponEntity::getWName, WeaponEntity::getId, (a, b) -> a));
+
+        return factionEntityXML.getWeapons().stream()
+                .map(w -> {
+                    int idWeapon = nameToId.getOrDefault(w.getwName(), 0);
+                    return new WeaponFactionsEntity(0, factionEntityXML.getfName(), idWeapon);
+                })
+                .collect(Collectors.toList());
+
+    }
+
+    public List<FactionEntity> toFactionsListEntity(List<FactionEntityXML> factionEntityXmlList) {
         if (factionEntityXmlList == null) {
             return new ArrayList<>();
         }

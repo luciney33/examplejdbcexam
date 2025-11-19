@@ -1,9 +1,10 @@
 package org.example.domain.mappers;
 
+import org.example.dao.model.BattleEntity;
 import org.example.dao.model.FactionEntity;
+import org.example.domain.model.BattleDTO;
 import org.example.domain.model.FactionDTO;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,6 +35,19 @@ public class FactionMapDto {
                 factionEntity.getPlanet(),
                 factionEntity.getNumberControlledSystems(),
                 factionEntity.getDateLastPurchase()
+        );
+    }
+
+    public FactionEntity toEntity(FactionDTO factionDTO) {
+        if (factionDTO == null) {
+            return null;
+        }
+        return new FactionEntity(
+                factionDTO.getFName(),
+                factionDTO.getContact(),
+                factionDTO.getPlanet(),
+                factionDTO.getNumberControlledSystems(),
+                factionDTO.getDateLastPurchase()
         );
     }
 }

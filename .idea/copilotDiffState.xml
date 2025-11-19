@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/main/java/org/example/dao/xml/model/WeaponEntityXML.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/java/org/example/dao/xml/model/WeaponEntityXML.java" />
+              <option name="originalContent" value="package org.example.dao.xml.model;&#10;&#10;import jakarta.xml.bind.annotation.XmlAccessType;&#10;import jakarta.xml.bind.annotation.XmlAccessorType;&#10;import jakarta.xml.bind.annotation.XmlElement;&#10;import jakarta.xml.bind.annotation.XmlRootElement;&#10;&#10;@XmlRootElement(name = &quot;weapon&quot;)&#10;@XmlAccessorType(XmlAccessType.FIELD)&#10;public class WeaponEntityXML {&#10;    @XmlElement(name = &quot;name&quot;)&#10;    private String wName;&#10;&#10;    @XmlElement(name = &quot;price&quot;) // Corregido a &quot;price&quot;&#10;    private Double wPrice;&#10;&#10;    public WeaponEntityXML(){}&#10;&#10;    public String getwName() {&#10;        return wName;&#10;    }&#10;&#10;    public void setwName(String wName) {&#10;        this.wName = wName;&#10;    }&#10;&#10;    public Double getwPrice() {&#10;        return wPrice;&#10;    }&#10;&#10;    public void setwPrice(Double wPrice) {&#10;        this.wPrice = wPrice;&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package org.example.dao.xml.model;&#13;&#10;&#13;&#10;import jakarta.xml.bind.annotation.XmlAccessType;&#13;&#10;import jakarta.xml.bind.annotation.XmlAccessorType;&#13;&#10;import jakarta.xml.bind.annotation.XmlElement;&#13;&#10;import jakarta.xml.bind.annotation.XmlRootElement;&#13;&#10;&#13;&#10;@XmlRootElement(name = &quot;weapon&quot;)&#13;&#10;@XmlAccessorType(XmlAccessType.FIELD)&#13;&#10;public class WeaponEntityXML {&#13;&#10;    @XmlElement(name = &quot;name&quot;)&#13;&#10;    private String wName;&#13;&#10;&#13;&#10;    @XmlElement(name = &quot;price&quot;) // Corregido a &quot;price&quot;&#13;&#10;    private Double wPrice;&#13;&#10;&#13;&#10;    public WeaponEntityXML(){}&#13;&#10;&#13;&#10;    public String getwName() {&#13;&#10;        return wName;&#13;&#10;    }&#13;&#10;&#13;&#10;    public void setwName(String wName) {&#13;&#10;        this.wName = wName;&#13;&#10;    }&#13;&#10;&#13;&#10;    public Double getwPrice() {&#13;&#10;        return wPrice;&#13;&#10;    }&#13;&#10;&#13;&#10;    public void setwPrice(Double wPrice) {&#13;&#10;        this.wPrice = wPrice;&#13;&#10;    }&#13;&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

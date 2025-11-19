@@ -1,0 +1,438 @@
+public class MainExercises {
+    private final BattleService battleService;
+    private final FactionService factionService;
+    private final WeaponService weaponService;
+    private final Scanner scanner;
+
+    @Inject
+    public MainExercises(BattleService battleService, FactionService factionService, WeaponService weaponService) {
+        this.battleService = battleService;
+        this.factionService = factionService;
+        this.weaponService = weaponService;
+        this.scanner = new Scanner(System.in);
+    }
+
+    public static void main(String[] args) {
+        // Configurar inyección de dependencias (usando tu framework DI)
+        // MainExercises main = injector.getInstance(MainExercises.class);
+        // main.showMenu();
+    }
+
+    public void showMenu() {
+        boolean exit = false;
+
+        while (!exit) {
+            System.out.println("\n========================================");
+            System.out.println("     MENÚ PRINCIPAL - EJERCICIOS");
+            System.out.println("========================================");
+            System.out.println("1.  Ver todas las batallas");
+            System.out.println("2.  Insertar nueva batalla");
+            System.out.println("3.  Actualizar precio de un arma");
+            System.out.println("4.  Ver todas las facciones y armas");
+            System.out.println("5.  Ver armas de una facción");
+            System.out.println("6.  Eliminar espía y sus batallas");
+            System.out.println("7.  Ver armas compradas por facción desde fecha");
+            System.out.println("8.  Ver batallas reportadas por un espía");
+            System.out.println("9.  Actualizar nombre de facción");
+            System.out.println("10. Eliminar armas no vendidas");
+            System.out.println("11. Eliminar todos los datos de una facción");
+            System.out.println("12. Ver facciones desde XML");
+            System.out.println("0.  SALIR");
+            System.out.println("========================================");
+            System.out.print("Seleccione una opción: ");
+
+            int option = scanner.nextInt();
+            scanner.nextLine(); // Consumir salto de línea
+
+            switch (option) {
+                case 1 -> ejercicio1_GetAllBattles();
+                case 2 -> ejercicio2_InsertBattle();
+                case 3 -> ejercicio3_UpdateWeaponPrice();
+                case 4 -> ejercicio4_ShowAllFactionsAndWeapons();
+                case 5 -> ejercicio5_GetWeaponsByFaction();
+                case 6 -> ejercicio6_DeleteSpyAndBattles();
+                case 7 -> ejercicio7_GetPurchasedWeaponsByFaction();
+                case 8 -> ejercicio8_GetBattlesBySpy();
+                case 9 -> ejercicio9_UpdateFactionName();
+                case 10 -> ejercicio10_DeleteUnsoldWeapons();
+                case 11 -> ejercicio11_DeleteFactionData();
+                case 12 -> ejercicio12_GetFactionsFromXML();
+                case 0 -> {
+                    exit = true;
+                    System.out.println("¡Hasta luego!");
+                }
+                default -> System.out.println("❌ Opción no válida");
+            }
+        }
+
+        scanner.close();
+    }
+
+    // ==================== EJERCICIO 1 ====================
+    private void ejercicio1_GetAllBattles() {
+        System.out.println("\n========== EJERCICIO 1: VER TODAS LAS BATALLAS ==========");
+
+        try {
+            List<BattleDTO> battles = battleService.getAllBattles();
+
+            if (battles.isEmpty()) {
+                System.out.println("⚠️  No hay batallas registradas.");
+                return;
+            }
+
+            System.out.println("\n📋 Total de batallas: " + battles.size());
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            for (BattleDTO battle : battles) {
+                System.out.println("🎯 Batalla: " + battle.getBName());
+                System.out.println("   ├─ Facción 1: " + battle.getFaction_one());
+                System.out.println("   ├─ Facción 2: " + battle.getFaction_two());
+                System.out.println("   ├─ Lugar: " + battle.getBPlace());
+                System.out.println("   ├─ Fecha: " + battle.getBDate());
+                System.out.println("   └─ ID Espía: " + battle.getIdSpy());
+                System.out.println();
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener batallas: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 2 ====================
+    private void ejercicio2_InsertBattle() {
+        System.out.println("\n========== EJERCICIO 2: INSERTAR NUEVA BATALLA ==========");
+
+        try {
+            System.out.print("Nombre de la batalla: ");
+            String bName = scanner.nextLine();
+
+            System.out.print("Facción 1: ");
+            String faction1 = scanner.nextLine();
+
+            System.out.print("Facción 2: ");
+            String faction2 = scanner.nextLine();
+
+            System.out.print("Lugar: ");
+            String place = scanner.nextLine();
+
+            System.out.print("ID del espía: ");
+            int spyId = scanner.nextInt();
+            scanner.nextLine();
+
+            battleService.insertBattle(bName, faction1, faction2, place, spyId);
+
+            System.out.println("✅ Batalla registrada correctamente.");
+            System.out.println("   📝 Se crearon las facciones si no existían.");
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error SQL al insertar batalla: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("❌ Error al insertar batalla: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 3 ====================
+    private void ejercicio3_UpdateWeaponPrice() {
+        System.out.println("\n========== EJERCICIO 3: ACTUALIZAR PRECIO DE ARMA ==========");
+
+        try {
+            System.out.print("Nombre del arma: ");
+            String weaponName = scanner.nextLine();
+
+            System.out.print("Nuevo precio: ");
+            double newPrice = scanner.nextDouble();
+            scanner.nextLine();
+
+            weaponService.updateWeaponPrice(weaponName, newPrice);
+
+            System.out.println("✅ Precio del arma '" + weaponName + "' actualizado a " + newPrice);
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al actualizar precio: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 4 ====================
+    private void ejercicio4_ShowAllFactionsAndWeapons() {
+        System.out.println("\n========== EJERCICIO 4: VER FACCIONES Y ARMAS ==========");
+
+        try {
+            // Mostrar facciones
+            List<FactionDTO> factions = factionService.getAllFactions();
+            System.out.println("\n🏛️  === FACCIONES ===");
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            if (factions.isEmpty()) {
+                System.out.println("⚠️  No hay facciones registradas.");
+            } else {
+                for (FactionDTO faction : factions) {
+                    System.out.println("📍 Facción: " + faction.getFName());
+                    System.out.println("   ├─ Contacto: " + faction.getContact());
+                    System.out.println("   ├─ Planeta: " + faction.getPlanet());
+                    System.out.println("   ├─ Sistemas controlados: " + faction.getNumberControlledSystems());
+                    System.out.println("   └─ Última compra: " + faction.getDateLastPurchase());
+                    System.out.println();
+                }
+            }
+
+            // Mostrar armas
+            List<WeaponsDTO> weapons = weaponService.getAllWeapons();
+            System.out.println("\n⚔️  === ARMAS ===");
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            if (weapons.isEmpty()) {
+                System.out.println("⚠️  No hay armas registradas.");
+            } else {
+                for (WeaponsDTO weapon : weapons) {
+                    System.out.println("🔫 Arma: " + weapon.getWName());
+                    System.out.println("   └─ Precio: " + weapon.getWPrice() + " créditos");
+                    System.out.println();
+                }
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener datos: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 5 ====================
+    private void ejercicio5_GetWeaponsByFaction() {
+        System.out.println("\n========== EJERCICIO 5: ARMAS DE UNA FACCIÓN ==========");
+
+        try {
+            System.out.print("Nombre de la facción: ");
+            String factionName = scanner.nextLine();
+
+            List<WeaponsDTO> weapons = weaponService.getWeaponsByFaction(factionName);
+
+            if (weapons.isEmpty()) {
+                System.out.println("⚠️  La facción '" + factionName + "' no tiene armas registradas.");
+                return;
+            }
+
+            System.out.println("\n⚔️  Armas de la facción: " + factionName);
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            for (WeaponsDTO weapon : weapons) {
+                System.out.println("🔫 " + weapon.getWName() + " - " + weapon.getWPrice() + " créditos");
+            }
+
+            System.out.println("\n📊 Total: " + weapons.size() + " armas");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener armas: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 6 ====================
+    private void ejercicio6_DeleteSpyAndBattles() {
+        System.out.println("\n========== EJERCICIO 6: ELIMINAR ESPÍA Y SUS BATALLAS ==========");
+
+        try {
+            System.out.print("Nombre del espía a eliminar: ");
+            String spyName = scanner.nextLine();
+
+            System.out.print("⚠️  ¿Está seguro de eliminar al espía '" + spyName + "' y todas sus batallas? (S/N): ");
+            String confirm = scanner.nextLine();
+
+            if (confirm.equalsIgnoreCase("S")) {
+                battleService.deleteSpyAndBattles(spyName);
+                System.out.println("✅ Espía '" + spyName + "' y sus batallas eliminados correctamente.");
+            } else {
+                System.out.println("❌ Operación cancelada.");
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al eliminar espía: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 7 ====================
+    private void ejercicio7_GetPurchasedWeaponsByFaction() {
+        System.out.println("\n========== EJERCICIO 7: ARMAS COMPRADAS DESDE FECHA ==========");
+
+        try {
+            System.out.print("Nombre de la facción: ");
+            String factionName = scanner.nextLine();
+
+            System.out.print("Fecha desde (YYYY-MM-DD): ");
+            String dateFrom = scanner.nextLine();
+
+            // Nota: Este método necesita SaleDTO implementado
+            System.out.println("\n📦 Ventas a " + factionName + " desde " + dateFrom + ":");
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            // Descomentar cuando SaleDTO esté completo
+            // List<SaleDTO> sales = factionService.getPurchasedWeaponsByFaction(factionName, dateFrom);
+            // if (sales.isEmpty()) {
+            //     System.out.println("⚠️  No hay ventas registradas para esta facción desde esa fecha.");
+            // } else {
+            //     for (SaleDTO sale : sales) {
+            //         System.out.println("🔫 Arma ID: " + sale.getIdWeaponsFaction());
+            //         System.out.println("   ├─ Unidades: " + sale.getUnits());
+            //         System.out.println("   └─ Fecha: " + sale.getSlDate());
+            //     }
+            // }
+
+            System.out.println("⚠️  Método pendiente de implementación completa (necesita SaleDTO)");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener ventas: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 8 ====================
+    private void ejercicio8_GetBattlesBySpy() {
+        System.out.println("\n========== EJERCICIO 8: BATALLAS REPORTADAS POR ESPÍA ==========");
+
+        try {
+            System.out.print("Nombre del espía: ");
+            String spyName = scanner.nextLine();
+
+            List<BattleDTO> battles = battleService.getBattlesBySpy(spyName);
+
+            if (battles.isEmpty()) {
+                System.out.println("⚠️  El espía '" + spyName + "' no ha reportado batallas.");
+                return;
+            }
+
+            System.out.println("\n🕵️  Batallas reportadas por " + spyName + ":");
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            for (BattleDTO battle : battles) {
+                System.out.println("🎯 " + battle.getBName());
+                System.out.println("   ├─ Lugar: " + battle.getBPlace());
+                System.out.println("   ├─ Fecha: " + battle.getBDate());
+                System.out.println("   └─ Facciones: " + battle.getFaction_one() + " vs " + battle.getFaction_two());
+                System.out.println();
+            }
+
+            System.out.println("📊 Total: " + battles.size() + " batallas");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener batallas del espía: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 9 ====================
+    private void ejercicio9_UpdateFactionName() {
+        System.out.println("\n========== EJERCICIO 9: ACTUALIZAR NOMBRE DE FACCIÓN ==========");
+
+        try {
+            System.out.print("Nombre actual de la facción: ");
+            String oldName = scanner.nextLine();
+
+            System.out.print("Nuevo nombre: ");
+            String newName = scanner.nextLine();
+
+            System.out.print("⚠️  ¿Confirmar cambio de nombre? (S/N): ");
+            String confirm = scanner.nextLine();
+
+            if (confirm.equalsIgnoreCase("S")) {
+                factionService.updateFactionName(oldName, newName);
+                System.out.println("✅ Nombre de facción actualizado de '" + oldName + "' a '" + newName + "'");
+                System.out.println("   📝 Se actualizaron todas las referencias en la BD.");
+            } else {
+                System.out.println("❌ Operación cancelada.");
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al actualizar nombre: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 10 ====================
+    private void ejercicio10_DeleteUnsoldWeapons() {
+        System.out.println("\n========== EJERCICIO 10: ELIMINAR ARMAS NO VENDIDAS ==========");
+
+        try {
+            System.out.print("⚠️  ¿Está seguro de eliminar todas las armas sin ventas? (S/N): ");
+            String confirm = scanner.nextLine();
+
+            if (confirm.equalsIgnoreCase("S")) {
+                int deletedCount = factionService.deleteUnsoldWeapons();
+                System.out.println("✅ Armas no vendidas eliminadas: " + deletedCount);
+            } else {
+                System.out.println("❌ Operación cancelada.");
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al eliminar armas: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 11 ====================
+    private void ejercicio11_DeleteFactionData() {
+        System.out.println("\n========== EJERCICIO 11: ELIMINAR FACCIÓN COMPLETA ==========");
+
+        try {
+            System.out.print("Nombre de la facción a eliminar: ");
+            String factionName = scanner.nextLine();
+
+            System.out.println("\n⚠️  ADVERTENCIA: Se eliminarán:");
+            System.out.println("   - La facción");
+            System.out.println("   - Sus relaciones con armas");
+            System.out.println("   - Sus batallas");
+            System.out.println("   - Sus ventas");
+            System.out.print("\n¿Confirmar eliminación completa? (S/N): ");
+            String confirm = scanner.nextLine();
+
+            if (confirm.equalsIgnoreCase("S")) {
+                factionService.deleteFactionData(factionName);
+                System.out.println("✅ Facción '" + factionName + "' y todos sus datos eliminados.");
+            } else {
+                System.out.println("❌ Operación cancelada.");
+            }
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al eliminar facción: " + e.getMessage());
+        }
+    }
+
+    // ==================== EJERCICIO 12 (BONUS: XML) ====================
+    private void ejercicio12_GetFactionsFromXML() {
+        System.out.println("\n========== EJERCICIO 12: VER FACCIONES DESDE XML ==========");
+
+        try {
+            List<FactionDTO> factions = factionService.getAllFactionsFromXML();
+
+            if (factions.isEmpty()) {
+                System.out.println("⚠️  No hay facciones en el archivo XML.");
+                return;
+            }
+
+            System.out.println("\n📄 Facciones desde XML:");
+            System.out.println("─────────────────────────────────────────────────────────");
+
+            for (FactionDTO faction : factions) {
+                System.out.println("🏛️  Facción: " + faction.getFName());
+                System.out.println("   ├─ Contacto: " + faction.getContact());
+                System.out.println("   ├─ Planeta: " + faction.getPlanet());
+                System.out.println("   ├─ Sistemas: " + faction.getNumberControlledSystems());
+                System.out.println("   └─ Última compra: " + faction.getDateLastPurchase());
+                System.out.println();
+
+                // Opcional: Mostrar armas de cada facción
+                System.out.print("   ¿Ver armas de esta facción? (S/N): ");
+                String showWeapons = scanner.nextLine();
+
+                if (showWeapons.equalsIgnoreCase("S")) {
+                    List<WeaponsDTO> weapons = factionService.getWeaponsFromXML(faction.getFName());
+                    if (weapons.isEmpty()) {
+                        System.out.println("   ⚠️  Sin armas registradas.");
+                    } else {
+                        for (WeaponsDTO weapon : weapons) {
+                            System.out.println("   🔫 " + weapon.getWName() + " - " + weapon.getWPrice() + " créditos");
+                        }
+                    }
+                    System.out.println();
+                }
+            }
+
+            System.out.println("📊 Total: " + factions.size() + " facciones");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error al leer XML: " + e.getMessage());
+        }
+    }
+}

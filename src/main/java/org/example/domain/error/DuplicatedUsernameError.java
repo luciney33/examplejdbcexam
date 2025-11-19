@@ -1,6 +1,7 @@
 package org.example.domain.error;
 
-import newspaperoot.common.Constantes;
+
+import org.example.common.Constantes;
 
 public final class DuplicatedUsernameError extends RuntimeException {
     public DuplicatedUsernameError() {

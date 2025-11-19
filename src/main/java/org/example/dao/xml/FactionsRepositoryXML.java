@@ -18,7 +18,7 @@ import java.util.List;
 public class FactionsRepositoryXML {
     public List<FactionEntityXML> getAll() {
         try {
-            JAXBContext context = JAXBContext.newInstance(FactionsRepositoryXML.class);
+            JAXBContext context = JAXBContext.newInstance(FactionsEntityXML.class);
             Unmarshaller unmarshaller = context.createUnmarshaller();
 
             Path xmlFile = Paths.get(Configuration.getInstance().getProperty("xmlFactionsFile"));
@@ -42,6 +42,7 @@ public class FactionsRepositoryXML {
 
 
         } catch (JAXBException | IOException e) {
+            e.printStackTrace();
             throw new RuntimeException("Error al leer lectores desde XML", e);
         }
     }

@@ -10,4 +10,6 @@ public class WeaponFactionsEntity {
     private String nFaction;
     private int idWeapon;
 
+    public WeaponFactionsEntity(){}
+
 }
